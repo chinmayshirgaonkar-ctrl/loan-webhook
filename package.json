@@ -1,0 +1,7 @@
+{
+  "name": "loan-assistant-webhook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dialogflow ES webhook for the Loan Assistant chatbot (hosted on Vercel)",
+  "engines": { "node": ">=20" }
+}

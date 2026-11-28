@@ -1,0 +1,806 @@
+{
+  "meta": {
+    "last_checked": "27-Nov-2026",
+    "banks": {
+      "sbi": "SBI",
+      "hdfc": "HDFC Bank",
+      "icici": "ICICI Bank"
+    },
+    "loan_types": [
+      "home",
+      "personal",
+      "car",
+      "education"
+    ],
+    "disclaimer": "This is general information. Final approval, rate and charges depend on the bank's verification and your credit score.",
+    "notes": "Rates change often. Re-check the source links and update this file and last_checked."
+  },
+  "loans": {
+    "home": {
+      "sbi": {
+        "bank_name": "SBI",
+        "rates": {
+          "scheme": "Regular Home Loan",
+          "interest_rate": "7.50% onwards",
+          "min_rate": 7.5,
+          "max_rate": null,
+          "rate_type": "Floating, linked to EBLR (EBLR revised 15-Oct-2026)",
+          "loan_amount": "Based on repaying capacity; LTV: 90% up to Rs 30 lakh, 80% for Rs 30-75 lakh, 75% above Rs 75 lakh",
+          "max_tenure": "30 years",
+          "rate_as_on": "15-Oct-2026",
+          "notes": "Actual rate depends on CIBIL score. Max rate not shown on page."
+        },
+        "source": [
+          "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current",
+          "https://homeloans.sbi/downloads/Terms-and-Conditions.pdf"
+        ],
+        "eligibility": {
+          "who_can_apply": "Resident Indian",
+          "min_age": 18,
+          "max_age": 70,
+          "min_income": "Not stated on the pages checked - confirm with bank",
+          "work_experience": "Not stated on the pages checked - confirm with bank",
+          "credit_score": "Rate varies by CIBIL score",
+          "max_emi_loan_limit": "Based on repaying capacity",
+          "other_conditions": "-"
+        },
+        "documents": [
+          {
+            "applicant_type": "All applicants",
+            "list": "Loan application form with 3 passport photos; Employer ID card; ID proof (PAN/Passport/Driving Licence/Voter ID); Address proof (telephone/electricity/water/gas bill, Passport, DL or Aadhaar); Last 6 months' bank statements; previous loan statement (if any)"
+          },
+          {
+            "applicant_type": "Salaried / income",
+            "list": "Salary slips of last 3 months; Form 16 for last 2 years or ITR for last 2 financial years"
+          },
+          {
+            "applicant_type": "Property papers",
+            "list": "Permission for construction; Registered agreement for sale / Allotment letter; Occupancy certificate (ready property); Share certificate, maintenance & electricity bill, property tax receipt; Payment receipts to builder/seller"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Salaried: 0.35% (min Rs 5,000, max Rs 15,000) + GST; Non-salaried: max Rs 18,000 + GST. Currently 50% concession on card rate (100% waiver in selected cases)",
+          "part_prepayment": "Nil (floating rate)",
+          "foreclosure": "Nil on floating-rate home loans",
+          "late_payment": "Not stated on the pages checked - confirm with bank",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "-"
+        },
+        "repayment": {
+          "max_tenure": "30 years",
+          "how_you_repay": "EMI",
+          "moratorium": "Pre-EMI option: pay only interest on disbursed amount until possession",
+          "prepayment_allowed": "Yes, no penalty on floating rate",
+          "notes": "-"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 18,
+            "max_age": 70,
+            "min_monthly_income": null,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 18,
+            "max_age": 70,
+            "min_monthly_income": null,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      },
+      "hdfc": {
+        "bank_name": "HDFC Bank",
+        "rates": {
+          "scheme": "Special Housing Loan Rates (salaried & self-employed)",
+          "interest_rate": "8.10% - 13.55%",
+          "min_rate": 8.1,
+          "max_rate": 13.55,
+          "rate_type": "Floating (Adjustable Rate); Repo 5.50% + 2.60% to 8.05%",
+          "loan_amount": "Up to Rs 10 crore; you pay 10-25% of property cost as own contribution",
+          "max_tenure": "30 years or retirement age, whichever is lower",
+          "rate_as_on": "Nov-2026 (page says 'as on today')",
+          "notes": "Women co-owner/co-applicant gets a lower rate (size not stated)."
+        },
+        "source": [
+          "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates",
+          "https://homeloans.hdfc.bank.in/checklist/faqs"
+        ],
+        "eligibility": {
+          "who_can_apply": "Salaried and self-employed",
+          "min_age": 21,
+          "max_age": 65,
+          "min_income": "Salaried: Rs 10,000/month; Self-employed: Rs 2 lakh/year",
+          "work_experience": "Not stated on the pages checked - confirm with bank",
+          "credit_score": "Not stated on the pages checked - confirm with bank",
+          "max_emi_loan_limit": "Loan covers about 75-90% of property cost",
+          "other_conditions": "-"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "KYC (PAN or Form 60 + ID/address proof); Last 3 months' salary slips; Last 6 months' bank statements showing salary; Latest Form-16 and IT returns; Property documents"
+          },
+          {
+            "applicant_type": "Self-employed",
+            "list": "KYC; ITR with computation of income for last 2 assessment years (individual and business, CA attested); Last 2 years' balance sheet and P&L; Bank statements; Property documents"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Salaried / self-employed professionals: up to 0.50% or Rs 3,000, whichever is higher + taxes. Self-employed non-professionals: up to 1.50% or Rs 4,500",
+          "part_prepayment": "Nil (floating rate, non-business purpose)",
+          "foreclosure": "Nil (floating rate, non-business purpose)",
+          "late_payment": "Not stated on the pages checked - confirm with bank",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "Overdraft use above limit: 18% p.a."
+        },
+        "repayment": {
+          "max_tenure": "30 years or retirement age (whichever is lower)",
+          "how_you_repay": "EMI (principal + interest)",
+          "moratorium": "Under-construction: pre-EMI interest on disbursed amount until EMIs start",
+          "prepayment_allowed": "Yes, nil charges on floating rate",
+          "notes": "Resale property: EMI starts the month after disbursement"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 21,
+            "max_age": 65,
+            "min_monthly_income": 10000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 21,
+            "max_age": 65,
+            "min_monthly_income": 16667,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      },
+      "icici": {
+        "bank_name": "ICICI Bank",
+        "rates": {
+          "scheme": "Standard Home Loan (by loan slab)",
+          "interest_rate": "Salaried: up to Rs 35L 8.75-9.65%; Rs 35-75L 8.75-9.80%; above Rs 75L 8.75-9.90%. Self-employed: 8.75-9.80% / 8.75-9.95% / 8.75-10.05%",
+          "min_rate": 8.75,
+          "max_rate": 10.05,
+          "rate_type": "Floating, linked to repo rate (5.50% from 08-Oct-2026)",
+          "loan_amount": "No upper cap; up to Rs 5 crore when applying online",
+          "max_tenure": "Not stated on the pages checked - confirm with bank",
+          "rate_as_on": "Valid till 30-Nov-2026",
+          "notes": "Special rate 8.75% for credit score 800+. Pre-approved digital offers may be lower."
+        },
+        "source": [
+          "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+          "https://www.icici.bank.in/personal-banking/loans/home-loan/affordability-calculator"
+        ],
+        "eligibility": {
+          "who_can_apply": "Salaried and self-employed; Indian residents & NRIs",
+          "min_age": "20 (salaried) / 21 (self-employed)",
+          "max_age": "65 (salaried) / 70 (self-employed)",
+          "min_income": "Salaried: Rs 25,000/month; Self-employed: Rs 30,000/month",
+          "work_experience": "Not stated on the pages checked - confirm with bank",
+          "credit_score": "700 and above",
+          "max_emi_loan_limit": "No upper cap",
+          "other_conditions": "Must have stable, regular income"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "KYC: Aadhaar/Passport/Driving Licence/Voter ID/NREGA card; Latest Form 16; One-month salary slip; Last 6 months' bank statements; Property documents"
+          },
+          {
+            "applicant_type": "Self-employed",
+            "list": "KYC; Income Tax Returns; Profit & Loss account; Balance Sheet; GST returns; Property documents"
+          }
+        ],
+        "charges": {
+          "processing_fee": "0.5% of loan amount + taxes (rate page); service-charge page says 'up to 2%'",
+          "part_prepayment": "Nil (floating rate)",
+          "foreclosure": "Nil (floating); fixed rate: 2% + taxes on principal outstanding",
+          "late_payment": "Express Home Loan: 1-2% of EMI",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "-"
+        },
+        "repayment": {
+          "max_tenure": "Not stated on the pages checked - confirm with bank",
+          "how_you_repay": "EMI",
+          "moratorium": "Not stated on the pages checked - confirm with bank",
+          "prepayment_allowed": "Yes, nil on floating rate",
+          "notes": "Step-up repayment option for higher loan amount"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 20,
+            "max_age": 65,
+            "min_monthly_income": 25000,
+            "min_credit_score": 700,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 21,
+            "max_age": 70,
+            "min_monthly_income": 30000,
+            "min_credit_score": 700,
+            "max_emi_ratio": 0.5
+          }
+        }
+      }
+    },
+    "personal": {
+      "sbi": {
+        "bank_name": "SBI",
+        "rates": {
+          "scheme": "SBI Personal Loan / Xpress Credit (salary account holders)",
+          "interest_rate": "10.00% - 15.00%",
+          "min_rate": 10,
+          "max_rate": 15,
+          "rate_type": "Fixed; 2-year MCLR 8.75% + 1.25% to 6.25%",
+          "loan_amount": "Rs 1 lakh - Rs 50 lakh (EMI/NMI up to 65%, max 30x net monthly income)",
+          "max_tenure": "6 - 84 months",
+          "rate_as_on": "15-Dec-2025 (still shown Nov-2026)",
+          "notes": "Only for customers with SBI Salary Package account."
+        },
+        "source": [
+          "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/personal-loans-schemes",
+          "https://sbi.bank.in/web/personal-banking/loans/personal-loans/sbi-personal-loan"
+        ],
+        "eligibility": {
+          "who_can_apply": "Govt / Defence / Corporate employees with SBI Salary Package account",
+          "min_age": 21,
+          "max_age": 60,
+          "min_income": "Net monthly: Rs 20,000 (Govt/Defence); Rs 25,000 (Corporate)",
+          "work_experience": "6 months (Govt/Defence); 12 months (Corporate)",
+          "credit_score": "-",
+          "max_emi_loan_limit": "EMI/NMI up to 65% and 30x net monthly income, whichever is lower",
+          "other_conditions": "Above 60 considered case-by-case for Govt/Defence"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "PAN; Salary slips of last 6 months; Employment proof (employer ID / service certificate / contract letter); Latest ITR or Form 16 (if applicable); Salary account statement of last 6 months; KYC if not already on record"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Up to 1.50% (min Rs 1,000, max Rs 15,000) + GST. Waivers: Defence 100%, Govt 50%, CIBIL 800+ 50%",
+          "part_prepayment": "2% of prepaid amount",
+          "foreclosure": "2% of prepaid amount; waived if closed after 3 years (Govt/Corporate) or after 6 months (Defence)",
+          "late_payment": "2.40% p.a. (up to 60 days); 5% p.a. (beyond 60 days) on irregular portion",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "-"
+        },
+        "repayment": {
+          "max_tenure": "6 - 84 months (must close by retirement / age 60)",
+          "how_you_repay": "EMI on daily reducing balance, or overdraft",
+          "moratorium": "-",
+          "prepayment_allowed": "Yes, 2% charge (waivers apply)",
+          "notes": "-"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 21,
+            "max_age": 60,
+            "min_monthly_income": 25000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.65
+          },
+          "self_employed": "not_offered"
+        }
+      },
+      "hdfc": {
+        "bank_name": "HDFC Bank",
+        "rates": {
+          "scheme": "Personal Loan (salaried)",
+          "interest_rate": "10.25% - 24.00% (rack rate)",
+          "min_rate": 10.25,
+          "max_rate": 24,
+          "rate_type": "Fixed",
+          "loan_amount": "Up to Rs 1 crore",
+          "max_tenure": "Up to 84 months (some HDFC pages say 72)",
+          "rate_as_on": "Nov-2026",
+          "notes": "Actual rates given Apr-Jun 2026: IRR 9.97% - 24.06%, average 10.89%."
+        },
+        "source": [
+          "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+          "https://www.hdfcbank.com/personal/borrow/popular-loans/types-of-personal-loan/personal-loan-for-salaried"
+        ],
+        "eligibility": {
+          "who_can_apply": "Employees of private limited companies and PSUs (central, state, local bodies)",
+          "min_age": 21,
+          "max_age": 60,
+          "min_income": "Rs 25,000 net/month",
+          "work_experience": "2 years total, at least 1 year with current employer",
+          "credit_score": "Not stated on the pages checked - confirm with bank",
+          "max_emi_loan_limit": "Not stated on the pages checked - confirm with bank",
+          "other_conditions": "-"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "Pre-approved customers: no documents. Others: last 3 months' bank statements, 2 latest salary slips, KYC"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Up to Rs 6,500 + GST",
+          "part_prepayment": "4% (up to 24 EMIs), 3% (25-36), 2% (after 36); max 25% of principal, once a year, twice in tenure",
+          "foreclosure": "4% (up to 24 EMIs), 3% (25-36 EMIs), 2% (after 36 EMIs) of principal outstanding",
+          "late_payment": "Page shows two rules: interest at loan rate added to next EMI (table) / 1.5% per month after 7-day grace (FAQ)",
+          "emi_bounce": "Payment return Rs 450",
+          "other": "Cancellation allowed in cooling-off period (fees not refunded); rebooking Rs 1,000; senior citizens 10% off service charges"
+        },
+        "repayment": {
+          "max_tenure": "Up to 84 months (some pages: 72)",
+          "how_you_repay": "Fixed-rate EMI",
+          "moratorium": "-",
+          "prepayment_allowed": "Part-payment up to 25% of principal, once a year, twice in tenure (charges apply)",
+          "notes": "Cooling-off period to cancel the loan"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 21,
+            "max_age": 60,
+            "min_monthly_income": 25000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": null
+        }
+      },
+      "icici": {
+        "bank_name": "ICICI Bank",
+        "rates": {
+          "scheme": "Personal Loan",
+          "interest_rate": "10.25% - 16.50%",
+          "min_rate": 10.25,
+          "max_rate": 16.5,
+          "rate_type": "Fixed; 1-year MCLR 8.45% + 1.80% to 8.05%",
+          "loan_amount": "Rs 50,000 - Rs 50 lakh",
+          "max_tenure": "Up to 84 months (some ICICI pages say 72)",
+          "rate_as_on": "Nov-2026",
+          "notes": "Rate depends on income, credit profile, employer category."
+        },
+        "source": [
+          "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+          "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loans-faqs"
+        ],
+        "eligibility": {
+          "who_can_apply": "Salaried and self-employed",
+          "min_age": "20 (salaried; pages vary 18-23) / 23 (self-employed)",
+          "max_age": "58 (salaried) / 65 at loan end (self-employed)",
+          "min_income": "Salaried: Rs 30,000/month (varies by employer)",
+          "work_experience": "Salaried: 2 years; Self-employed: 2 years in current business, 3 years total",
+          "credit_score": "700 and above preferred",
+          "max_emi_loan_limit": "Debt-to-income below 45-50% preferred",
+          "other_conditions": "-"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "PAN card; Aadhaar card; Recent salary slips; Address proof; Bank statements of last 3-6 months"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Up to 2% of loan amount + GST",
+          "part_prepayment": "3% up to 24 months; nil after 24 months (min one EMI)",
+          "foreclosure": "3% of principal outstanding; nil after 24 EMIs",
+          "late_payment": "5% p.a. on overdue EMI",
+          "emi_bounce": "Rs 500",
+          "other": "Cancellation: nil within 15-day cooling-off, Rs 2,500 after; mode-of-payment not maintained Rs 800"
+        },
+        "repayment": {
+          "max_tenure": "Up to 84 months (some pages: 72)",
+          "how_you_repay": "Fixed-rate EMI",
+          "moratorium": "-",
+          "prepayment_allowed": "Yes; free after 24 EMIs. Loans from 1-Jan-2026: part-pay any number of times (min one EMI)",
+          "notes": "-"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 20,
+            "max_age": 58,
+            "min_monthly_income": 30000,
+            "min_credit_score": 700,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 23,
+            "max_age": 65,
+            "min_monthly_income": null,
+            "min_credit_score": 700,
+            "max_emi_ratio": 0.5
+          }
+        }
+      }
+    },
+    "car": {
+      "sbi": {
+        "bank_name": "SBI",
+        "rates": {
+          "scheme": "SBI New Car Loan",
+          "interest_rate": "8.55% - 9.50%",
+          "min_rate": 8.55,
+          "max_rate": 9.5,
+          "rate_type": "Fixed for full tenure; 3-month MCLR 8.40%; finer pricing by CIC (credit) score",
+          "loan_amount": "Up to 100% of on-road price; max 48x net monthly income (salaried)",
+          "max_tenure": "7 years (Green/EV car: 8 years)",
+          "rate_as_on": "SBI auto-loan rate page (mid-2026 snapshot)",
+          "notes": "Rate page was blocked when re-opened; verify before use."
+        },
+        "source": [
+          "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+          "https://sbi.bank.in/web/personal-banking/loans/auto-loans/sbi-new-car-loan-scheme"
+        ],
+        "eligibility": {
+          "who_can_apply": "Salaried (Central PSE, Defence, Para-military etc.), businessmen/professionals, agriculturists",
+          "min_age": 21,
+          "max_age": 70,
+          "min_income": "Net annual income Rs 3 lakh (salaried, business); Rs 4 lakh (agriculturists); co-applicant income can be added",
+          "work_experience": "Not stated on the pages checked - confirm with bank",
+          "credit_score": "Not stated on the pages checked - confirm with bank",
+          "max_emi_loan_limit": "Salaried: 48x net monthly income; Business: 4x net profit; Agri: 3x net annual income",
+          "other_conditions": "-"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "KYC (ID + address proof, PAN if not on record); 6 months' bank statement; 2 passport photos; Latest salary slip; Form 16 or ITR for last 2 years (waived for SBI salary package customers with 12+ months' account)"
+          },
+          {
+            "applicant_type": "Business / professionals",
+            "list": "KYC; 6 months' bank statement; 2 photos; Income proof; Audited balance sheet & P&L for 2 years; Business registration proof (shop & establishment / sales tax / SSI / partnership)"
+          },
+          {
+            "applicant_type": "Agriculturists",
+            "list": "KYC; 6 months' bank statement; 2 photos; Land records (Khasra/Chitta/Adangal, Patta/Khatoni) in borrower's name"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Salaried: Rs 500 / 1,000 / 1,500 + GST; Non-salaried: Rs 750 / 1,250 / 2,000 + GST (loan up to Rs 5L / Rs 5-10L / above Rs 10L)",
+          "part_prepayment": "No prepayment charges",
+          "foreclosure": "No foreclosure charges after 2 years",
+          "late_payment": "Not stated on the pages checked - confirm with bank",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "No advance EMI"
+        },
+        "repayment": {
+          "max_tenure": "7 years (Green/EV car: 8 years)",
+          "how_you_repay": "EMI, interest on daily reducing balance",
+          "moratorium": "-",
+          "prepayment_allowed": "Yes, no prepayment charges",
+          "notes": "Flexi Pay: tenure 36+ months - first 6 EMIs at 50%; 60+ months - first 6 at 50%, next 6 at 75%"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 21,
+            "max_age": 70,
+            "min_monthly_income": 25000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 21,
+            "max_age": 70,
+            "min_monthly_income": 25000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      },
+      "hdfc": {
+        "bank_name": "HDFC Bank",
+        "rates": {
+          "scheme": "New Car Loan",
+          "interest_rate": "8.40% onwards",
+          "min_rate": 8.4,
+          "max_rate": null,
+          "rate_type": "Depends on loan amount, tenure and bureau score",
+          "loan_amount": "Up to 100% funding",
+          "max_tenure": "7 years",
+          "rate_as_on": "Nov-2026",
+          "notes": "Actual rates Apr-Jun 2026: IRR 7.60% - 14.00%, average 8.63%. Page FAQ also says 9.40% onwards (conflict)."
+        },
+        "source": [
+          "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges"
+        ],
+        "eligibility": {
+          "who_can_apply": "Salaried (pvt ltd & PSU) and self-employed (Xpress Car Loan)",
+          "min_age": "18 (salaried) / 21 (self-employed)",
+          "max_age": "60 (salaried) / 65 (self-employed)",
+          "min_income": "Rs 3 lakh per year",
+          "work_experience": "Salaried: 2 years employed",
+          "credit_score": "Good credit score needed",
+          "max_emi_loan_limit": "Not stated on the pages checked - confirm with bank",
+          "other_conditions": "Aadhaar OTP eKYC + video KYC"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "ID & address proof (Passport/Driving Licence/Voter ID/NREGA job card/NPR letter; Aadhaar with consent and first 8 digits masked); Latest salary slip and Form 16; Last 6 months' bank statement"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Up to 0.5% of loan (min Rs 3,500, max Rs 8,000)",
+          "part_prepayment": "Loans from 1-Dec-2025: 5% of part-payment; twice in tenure, once a year, max 25% of principal",
+          "foreclosure": "Loans from 1-Dec-2025: 5% of principal outstanding (older loans 6% / 5% / 3%)",
+          "late_payment": "Page shows two rules: interest at loan rate for days late (table) / 18% p.a. (FAQ)",
+          "emi_bounce": "Payment return Rs 450 + GST",
+          "other": "Documentation Rs 700; RC collection Rs 600; NOC Rs 200-250; stamp duty at actuals"
+        },
+        "repayment": {
+          "max_tenure": "7 years",
+          "how_you_repay": "EMI",
+          "moratorium": "-",
+          "prepayment_allowed": "Yes, with charges (see Charges sheet)",
+          "notes": "-"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 18,
+            "max_age": 60,
+            "min_monthly_income": 25000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 21,
+            "max_age": 65,
+            "min_monthly_income": 25000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      },
+      "icici": {
+        "bank_name": "ICICI Bank",
+        "rates": {
+          "scheme": "New Car Loan",
+          "interest_rate": "8.40% onwards (tenure > 36 months); 10.25% onwards (< 36 months)",
+          "min_rate": 8.4,
+          "max_rate": 11.2,
+          "rate_type": "Fixed; based on CIBIL score, car segment, tenure",
+          "loan_amount": "Min Rs 1 lakh, up to 100% of on-road price",
+          "max_tenure": "84 months",
+          "rate_as_on": "Effective 01-Jun-2026",
+          "notes": "Loans given Jul-Sep 2026: 8.00% - 11.20%, mean 8.92%."
+        },
+        "source": [
+          "https://www.icicibank.com/personal-banking/loans/car-loan-old/service-charges",
+          "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges"
+        ],
+        "eligibility": {
+          "who_can_apply": "Salaried and self-employed",
+          "min_age": "20 (salaried) / 21 (self-employed)",
+          "max_age": "65 (salaried) / 70 (self-employed)",
+          "min_income": "Salaried: Rs 30,000/month",
+          "work_experience": "Not stated on the pages checked - confirm with bank",
+          "credit_score": "750+ preferred (self-employed)",
+          "max_emi_loan_limit": "Up to 100% on-road price",
+          "other_conditions": "Existing ICICI relationship helps"
+        },
+        "documents": [
+          {
+            "applicant_type": "Salaried",
+            "list": "Application form; KYC; Photographs; ID, address and age proof; Bank statements; Signature verification; Latest salary slip or Form 16"
+          },
+          {
+            "applicant_type": "Self-employed",
+            "list": "KYC; ITR of 2 previous years (with audit report for professionals); Business stability / ownership proof; Bank statements"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Up to Rs 8,500 + GST",
+          "part_prepayment": "3% + GST up to 24 months; nil after 24 months",
+          "foreclosure": "3% (up to 12 months), 2% (13-24 months), nil after 24 months (+ GST)",
+          "late_payment": "5% p.a. + GST on overdue EMI",
+          "emi_bounce": "Rs 500 + GST",
+          "other": "Documentation Rs 500; RC collection Rs 600; cancellation Rs 2,500 after cooling-off"
+        },
+        "repayment": {
+          "max_tenure": "84 months",
+          "how_you_repay": "EMI, fixed rate",
+          "moratorium": "-",
+          "prepayment_allowed": "Yes; part-payment min one EMI, no limit on count; free after 24 months",
+          "notes": "-"
+        },
+        "rules": {
+          "salaried": {
+            "min_age": 20,
+            "max_age": 65,
+            "min_monthly_income": 30000,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          },
+          "self_employed": {
+            "min_age": 21,
+            "max_age": 70,
+            "min_monthly_income": null,
+            "min_credit_score": 750,
+            "max_emi_ratio": 0.5
+          }
+        }
+      }
+    },
+    "education": {
+      "sbi": {
+        "bank_name": "SBI",
+        "rates": {
+          "scheme": "SBI Student Loan / Scholar Loan",
+          "interest_rate": "Student Loan: 10.15% (up to Rs 7.5L, no collateral); 9.65% (above Rs 7.5L, with collateral). Scholar Loan (select institutes): 7.15% - 7.90%",
+          "min_rate": 7.15,
+          "max_rate": 10.15,
+          "rate_type": "Floating, linked to External Benchmark Rate (EBR)",
+          "loan_amount": "Up to Rs 10 lakh (India) / Rs 20 lakh (abroad); higher via Global Ed-Vantage",
+          "max_tenure": "15 years after course + 12 months",
+          "rate_as_on": "15-Oct-2026",
+          "notes": "0.50% concession for girl students. Loan-amount page last updated 2020."
+        },
+        "source": [
+          "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+          "https://sbi.bank.in/web/student-platform/sbi-student-loan-scheme"
+        ],
+        "eligibility": {
+          "who_can_apply": "Indian nationals with secured admission (India or abroad)",
+          "min_age": "Not stated on the pages checked - confirm with bank",
+          "max_age": "Not stated on the pages checked - confirm with bank",
+          "min_income": "Co-borrower: parent/guardian (or spouse/parents-in-law if married)",
+          "work_experience": "-",
+          "credit_score": "-",
+          "max_emi_loan_limit": "Up to Rs 7.5L: no collateral; above Rs 7.5L: tangible collateral needed",
+          "other_conditions": "Margin: nil up to Rs 4L; above Rs 4L: 5% India, 15% abroad"
+        },
+        "documents": [
+          {
+            "applicant_type": "Student",
+            "list": "ID proof (PAN/Passport/DL/Voter ID); Address proof; Passport (studies abroad); 10th & 12th results, graduation results, entrance exam result; Admission/offer letter; Cost of study; 2 photos"
+          },
+          {
+            "applicant_type": "Co-borrower (parent/guardian)",
+            "list": "ID & address proof; 2 photos; Salaried: 3 months' salary slips, Form 16/ITR for 2 years, 6 months' bank statement. Self-employed: business address proof, 2 years' ITR, 6 months' bank statement"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Nil ('No processing / upfront charges on Education loans')",
+          "part_prepayment": "Not stated on the pages checked - confirm with bank",
+          "foreclosure": "Not stated on the pages checked - confirm with bank",
+          "late_payment": "Not stated on the pages checked - confirm with bank",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "-"
+        },
+        "repayment": {
+          "max_tenure": "Up to 15 years after course + 12 months",
+          "how_you_repay": "EMI after moratorium",
+          "moratorium": "Course period + 12 months",
+          "prepayment_allowed": "Not stated on the pages checked - confirm with bank",
+          "notes": "Interest during course/moratorium is added to principal; if you pay interest during the course, EMI is on principal only"
+        },
+        "rules": {
+          "student": {
+            "min_age": null,
+            "max_age": null,
+            "min_monthly_income": null,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      },
+      "hdfc": {
+        "bank_name": "HDFC Bank",
+        "rates": {
+          "scheme": "Education Loan for Indian Education",
+          "interest_rate": "Starting 10.50%",
+          "min_rate": 10.5,
+          "max_rate": 13.02,
+          "rate_type": "Linked to External Benchmark Lending Rate",
+          "loan_amount": "Up to Rs 1.5 crore; up to Rs 50 lakh without collateral (select institutes)",
+          "max_tenure": "15 years",
+          "rate_as_on": "Nov-2026",
+          "notes": "Actual rates Jul-Sep 2026: IRR 9.00% - 13.02%, average 10.87%."
+        },
+        "source": [
+          "https://www.hdfc.bank.in/education-loan",
+          "https://www.hdfc.bank.in/education-loan/interest-rates-and-charges"
+        ],
+        "eligibility": {
+          "who_can_apply": "Indian students; admission through entrance test or merit; UGC/AICTE/Govt recognised courses",
+          "min_age": 16,
+          "max_age": 35,
+          "min_income": "Co-applicant required (parent/guardian or spouse/parent-in-law)",
+          "work_experience": "-",
+          "credit_score": "-",
+          "max_emi_loan_limit": "Up to Rs 50L without collateral for select institutes",
+          "other_conditions": "-"
+        },
+        "documents": [
+          {
+            "applicant_type": "Student + co-applicant",
+            "list": "Admission letter with fee break-up; SSC, HSC, graduation marksheets; KYC (age, signature, identity, residence proof); Co-applicant: 2 latest salary slips + 6 months' bank statement (salaried) or 2 years' ITR + balance sheet (self-employed)"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Nil up to Rs 7.5 lakh; 1% above Rs 7.5 lakh",
+          "part_prepayment": "Not stated on the pages checked - confirm with bank",
+          "foreclosure": "Not stated on the pages checked - confirm with bank",
+          "late_payment": "Interest at loan rate on unpaid instalment for delay period",
+          "emi_bounce": "Not stated on the pages checked - confirm with bank",
+          "other": "Legal/incidental charges at actuals"
+        },
+        "repayment": {
+          "max_tenure": "Up to 15 years",
+          "how_you_repay": "EMI after moratorium",
+          "moratorium": "Course period + 1 year, or 6 months after getting a job, whichever is earlier",
+          "prepayment_allowed": "Not stated on the pages checked - confirm with bank",
+          "notes": "-"
+        },
+        "rules": {
+          "student": {
+            "min_age": 16,
+            "max_age": 35,
+            "min_monthly_income": null,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      },
+      "icici": {
+        "bank_name": "ICICI Bank",
+        "rates": {
+          "scheme": "Education Loan",
+          "interest_rate": "8.75% - 13.25%",
+          "min_rate": 8.75,
+          "max_rate": 13.25,
+          "rate_type": "Secured loans cheaper than unsecured",
+          "loan_amount": "Up to Rs 2 crore (India), Rs 3 crore (abroad); unsecured up to Rs 1 crore for premier institutes",
+          "max_tenure": "UG: up to 10/12 years; PG: up to 12/14 years",
+          "rate_as_on": "Quarter ended Sep-2026 (mean 10.43%)",
+          "notes": "Example: select domestic engg/mgmt institutes 8.75% secured / 9.50% unsecured."
+        },
+        "source": [
+          "https://www.icici.bank.in/personal-banking/loans/education-loan/interest-rates",
+          "https://www.icici.bank.in/personal-banking/loans/education-loan/interest-rate"
+        ],
+        "eligibility": {
+          "who_can_apply": "Indian citizens with confirmed admission in recognised institutions (NAAC/NBA/AICTE/UGC)",
+          "min_age": 16,
+          "max_age": "35 (MBBS page); FAQ says up to 65 at loan closure, case-by-case",
+          "min_income": "Co-borrower income proof needed",
+          "work_experience": "-",
+          "credit_score": "-",
+          "max_emi_loan_limit": "Unsecured only for premier institutes",
+          "other_conditions": "No margin for premier institutes"
+        },
+        "documents": [
+          {
+            "applicant_type": "Student + parent/guardian",
+            "list": "2 passport photos; 10th/12th mark sheets or latest certificate; Statement of course expenses; Aadhaar and PAN of student and parent/guardian; Admission letter; Co-borrower income proof"
+          }
+        ],
+        "charges": {
+          "processing_fee": "Up to 2% of loan amount + GST",
+          "part_prepayment": "Floating: nil; Fixed: 2% if within 37 months",
+          "foreclosure": "Floating: nil; Fixed: 2% if within 37 months, nil after",
+          "late_payment": "5% p.a. on overdue amount",
+          "emi_bounce": "Rs 500",
+          "other": "Mode-of-payment not maintained Rs 800"
+        },
+        "repayment": {
+          "max_tenure": "UG: up to 10/12 years; PG: up to 12/14 years",
+          "how_you_repay": "EMI after moratorium",
+          "moratorium": "Course period + up to 12 months grace",
+          "prepayment_allowed": "Yes; nil on floating rate",
+          "notes": "-"
+        },
+        "rules": {
+          "student": {
+            "min_age": 16,
+            "max_age": 35,
+            "min_monthly_income": null,
+            "min_credit_score": null,
+            "max_emi_ratio": 0.5
+          }
+        }
+      }
+    }
+  }
+}
