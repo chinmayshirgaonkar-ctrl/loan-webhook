@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_checked": "27-Nov-2026",
+    "last_checked": "29-Nov-2026",
     "banks": {
       "sbi": "SBI",
       "hdfc": "HDFC Bank",
@@ -168,13 +168,13 @@
           "max_rate": 10.05,
           "rate_type": "Floating, linked to repo rate (5.50% from 08-Oct-2026)",
           "loan_amount": "No upper cap; up to Rs 5 crore when applying online",
-          "max_tenure": "Not stated on the pages checked - confirm with bank",
+          "max_tenure": "30 years",
           "rate_as_on": "Valid till 30-Nov-2026",
           "notes": "Special rate 8.75% for credit score 800+. Pre-approved digital offers may be lower."
         },
         "source": [
           "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
-          "https://www.icici.bank.in/personal-banking/loans/home-loan/affordability-calculator"
+          "https://www.icici.bank.in/personal-banking/loans/home-loan/emi-calculator"
         ],
         "eligibility": {
           "who_can_apply": "Salaried and self-employed; Indian residents & NRIs",
@@ -205,7 +205,7 @@
           "other": "-"
         },
         "repayment": {
-          "max_tenure": "Not stated on the pages checked - confirm with bank",
+          "max_tenure": "Up to 30 years (based on your age)",
           "how_you_repay": "EMI",
           "moratorium": "Not stated on the pages checked - confirm with bank",
           "prepayment_allowed": "Yes, nil on floating rate",
@@ -661,18 +661,18 @@
           }
         ],
         "charges": {
-          "processing_fee": "Nil ('No processing / upfront charges on Education loans')",
-          "part_prepayment": "Not stated on the pages checked - confirm with bank",
-          "foreclosure": "Not stated on the pages checked - confirm with bank",
+          "processing_fee": "Nil up to Rs 20 lakh; Rs 10,000 + GST above Rs 20 lakh; Scholar Loan: nil. Legal/valuation charges apply if property is given as collateral",
+          "part_prepayment": "No prepayment penalty",
+          "foreclosure": "No prepayment penalty - you can prepay anytime",
           "late_payment": "Not stated on the pages checked - confirm with bank",
           "emi_bounce": "Not stated on the pages checked - confirm with bank",
           "other": "-"
         },
         "repayment": {
-          "max_tenure": "Up to 15 years after course + 12 months",
+          "max_tenure": "Up to 15 years (180 EMIs)",
           "how_you_repay": "EMI after moratorium",
-          "moratorium": "Course period + 12 months",
-          "prepayment_allowed": "Not stated on the pages checked - confirm with bank",
+          "moratorium": "Course period + 12 months, or 6 months after getting a job, whichever is earlier",
+          "prepayment_allowed": "Yes, no prepayment penalty",
           "notes": "Interest during course/moratorium is added to principal; if you pay interest during the course, EMI is on principal only"
         },
         "rules": {
@@ -720,8 +720,8 @@
         ],
         "charges": {
           "processing_fee": "Nil up to Rs 7.5 lakh; 1% above Rs 7.5 lakh",
-          "part_prepayment": "Not stated on the pages checked - confirm with bank",
-          "foreclosure": "Not stated on the pages checked - confirm with bank",
+          "part_prepayment": "Nil",
+          "foreclosure": "Nil (loan cancellation also nil; interim interest and stamp duty retained)",
           "late_payment": "Interest at loan rate on unpaid instalment for delay period",
           "emi_bounce": "Not stated on the pages checked - confirm with bank",
           "other": "Legal/incidental charges at actuals"
@@ -730,7 +730,7 @@
           "max_tenure": "Up to 15 years",
           "how_you_repay": "EMI after moratorium",
           "moratorium": "Course period + 1 year, or 6 months after getting a job, whichever is earlier",
-          "prepayment_allowed": "Not stated on the pages checked - confirm with bank",
+          "prepayment_allowed": "Yes, nil prepayment charges",
           "notes": "-"
         },
         "rules": {

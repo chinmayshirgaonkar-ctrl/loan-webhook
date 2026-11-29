@@ -1,21 +1,227 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Loan Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoanMitra – Loan Assistant Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #12202f;
+      --muted: #5b6b7c;
+      --navy: #0b3a6e;
+      --blue: #1565c0;
+      --sky: #e8f1fc;
+      --gold: #f2b134;
+      --paper: #fbfaf7;
+      --line: #e3e8ee;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; }
+    a { color: var(--blue); }
+
+    /* Header */
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 6vw; border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: var(--navy); }
+    .brand .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-family: Fraunces, Georgia, serif; font-size: 20px; }
+    .nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 14px; }
+    .nav a:hover { color: var(--navy); }
+
+    /* Hero */
+    .hero { padding: 72px 6vw 56px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; background:
+      radial-gradient(1200px 400px at 85% -10%, #dbe9fb 0%, transparent 60%), var(--paper); }
+    .eyebrow { display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); background: var(--sky); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+    h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 18px 0 16px; color: var(--navy); letter-spacing: -0.01em; }
+    h1 em { font-style: normal; color: var(--blue); }
+    .lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+    .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 0; cursor: pointer; font: 600 15px Inter, Arial, sans-serif; padding: 14px 22px; border-radius: 12px; }
+    .btn.primary { background: var(--navy); color: #fff; box-shadow: 0 8px 20px rgba(11,58,110,.25); }
+    .btn.primary:hover { background: #082d56; }
+    .btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+    .banks { margin-top: 26px; font-size: 13px; color: var(--muted); }
+    .banks b { color: var(--ink); font-weight: 600; margin: 0 6px; }
+
+    /* Preview card */
+    .preview { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: 0 30px 60px -30px rgba(11,58,110,.35); }
+    .preview .bar { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-weight: 600; color: var(--navy); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #2bb673; }
+    .msg { margin: 12px 0; padding: 10px 14px; border-radius: 14px; font-size: 14px; max-width: 88%; }
+    .msg.user { margin-left: auto; background: var(--sky); }
+    .msg.bot { background: #f4f6f9; }
+    .msg.bot strong { color: var(--navy); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { font-size: 12px; border: 1px solid var(--blue); color: var(--blue); border-radius: 999px; padding: 4px 10px; background: #fff; }
+
+    /* Sections */
+    section { padding: 56px 6vw; }
+    h2 { font-family: Fraunces, Georgia, serif; font-size: 30px; color: var(--navy); margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .card .ic { font-size: 24px; }
+    .card h3 { margin: 10px 0 6px; font-size: 16px; color: var(--ink); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .ask { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ask button { cursor: pointer; font: 500 14px Inter, Arial, sans-serif; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; color: var(--ink); }
+    .ask button:hover { border-color: var(--blue); color: var(--blue); }
+
+    .loans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .loan { border-radius: var(--radius); padding: 22px; color: #fff; background: var(--navy); }
+    .loan:nth-child(2) { background: #1d5fa3; }
+    .loan:nth-child(3) { background: #2c7a7b; }
+    .loan:nth-child(4) { background: #6b4fa3; }
+    .loan h3 { margin: 6px 0 4px; font-family: Fraunces, Georgia, serif; font-size: 22px; }
+    .loan p { margin: 0; opacity: .9; font-size: 14px; }
+
+    footer { padding: 32px 6vw 120px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; background: #fff; }
+
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: .25s; z-index: 10; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .nav { display: none; }
+      .grid, .loans { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid, .loans { grid-template-columns: 1fr; }
+    }
+
+    /* Dialogflow Messenger theme */
+    df-messenger {
+      --df-messenger-button-titlebar-color: #0b3a6e;
+      --df-messenger-button-titlebar-font-color: #ffffff;
+      --df-messenger-chat-background-color: #f6f8fb;
+      --df-messenger-bot-message: #ffffff;
+      --df-messenger-user-message: #dcebff;
+      --df-messenger-font-color: #12202f;
+      --df-messenger-send-icon: #1565c0;
+      --df-messenger-chip-color: #ffffff;
+      --df-messenger-chip-border-color: #1565c0;
+      --df-messenger-input-box-color: #ffffff;
+      --df-messenger-input-font-color: #12202f;
+      --df-messenger-input-placeholder-font-color: #8a97a6;
+      --df-messenger-minimized-chat-close-icon-color: #ffffff;
+      z-index: 20;
+    }
+  </style>
 </head>
-<body style="font-family: Arial; padding: 40px;">
-  <h2>Loan Assistant Chatbot</h2>
-  <p>Ask me about loan interest rates, eligibility, documents, charges, repayment and EMI for SBI, HDFC Bank and ICICI Bank.</p>
-  <p>Click the chat icon at the bottom right to start.</p>
+<body>
+  <header>
+    <div class="brand"><div class="mark">₹</div> LoanMitra</div>
+    <nav class="nav">
+      <a href="#features">What it does</a>
+      <a href="#ask">Try asking</a>
+      <a href="#loans">Loans</a>
+    </nav>
+  </header>
 
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Loan assistant · Free · 24×7</span>
+      <h1>Every loan question, <em>answered in seconds.</em></h1>
+      <p class="lead">Check interest rates, eligibility, documents, charges and EMIs for Home, Personal, Car and Education loans — compared across SBI, HDFC Bank and ICICI Bank.</p>
+      <div class="cta">
+        <button class="btn primary" onclick="openChat()">💬 Start chatting</button>
+        <button class="btn ghost" onclick="document.getElementById('ask').scrollIntoView({behavior:'smooth'})">See example questions</button>
+      </div>
+      <div class="banks">Data from official websites of <b>SBI</b>·<b>HDFC Bank</b>·<b>ICICI Bank</b></div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="bar"><span class="dot"></span> Loan Assistant</div>
+      <div class="msg user">EMI for 10 lakh for 5 years at 9%</div>
+      <div class="msg bot"><strong>Your EMI</strong><br>Monthly EMI: Rs 20,758<br>Total interest: Rs 2,45,501
+        <div class="chips"><span class="chip">Calculate another EMI</span><span class="chip">Check my eligibility</span></div>
+      </div>
+      <div class="msg user">Which bank has the lowest car loan rate?</div>
+      <div class="msg bot"><strong>Car loan rates (lowest first)</strong><br>HDFC Bank from 8.40% · ICICI Bank from 8.40% · SBI from 8.55%</div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What the assistant can do</h2>
+    <p class="sub">Clear answers from bank data — plus the basics every borrower should know.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📊</div><h3>Interest rates</h3><p>Current rates for each bank, and a side-by-side comparison.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>Eligibility check</h3><p>Age, income, existing EMIs and credit score checked against each bank's rules.</p></div>
+      <div class="card"><div class="ic">📄</div><h3>Documents</h3><p>Exact checklist for salaried, self-employed and students.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>Charges</h3><p>Processing fee, prepayment, foreclosure, late payment and bounce charges.</p></div>
+      <div class="card"><div class="ic">🧮</div><h3>EMI calculator</h3><p>Type “EMI for 25 lakh for 20 years at 8.5%” and get the EMI and total interest.</p></div>
+      <div class="card"><div class="ic">🎓</div><h3>Loan basics</h3><p>Credit score, FOIR, moratorium, collateral, tax benefits, closing a loan and more.</p></div>
+    </div>
+  </section>
+
+  <section id="ask" style="background:#fff">
+    <h2>Try asking</h2>
+    <p class="sub">Click a question — it's copied for you and the chat opens. Just paste it (Ctrl + V) and press Enter.</p>
+    <div class="ask">
+      <button>Everything about SBI home loan</button>
+      <button>Compare car loan rates</button>
+      <button>Am I eligible for a personal loan</button>
+      <button>EMI for 10 lakh for 5 years at 9%</button>
+      <button>Documents for ICICI Bank education loan</button>
+      <button>What credit score do I need for a loan?</button>
+      <button>Personal loan prepayment charges</button>
+      <button>How can I improve my credit score?</button>
+      <button>What is FOIR?</button>
+      <button>Education loan moratorium</button>
+    </div>
+  </section>
+
+  <section id="loans">
+    <h2>Loans covered</h2>
+    <p class="sub">Four loan types, three banks.</p>
+    <div class="loans">
+      <div class="loan">🏠<h3>Home Loan</h3><p>Buy, build or renovate. Tenure up to 30 years.</p></div>
+      <div class="loan">👤<h3>Personal Loan</h3><p>Unsecured loan for any personal need.</p></div>
+      <div class="loan">🚗<h3>Car Loan</h3><p>Up to 100% of on-road price for eligible buyers.</p></div>
+      <div class="loan">🎓<h3>Education Loan</h3><p>Studies in India or abroad, with moratorium.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Disclaimer:</strong> LoanMitra is a student project that gives general information only. It is not financial advice and does not approve loans.
+    Rates and charges are taken from the official websites of SBI, HDFC Bank and ICICI Bank (last checked 29 Nov 2026) and may change.
+    Always confirm with the bank before applying. Never share your PAN, Aadhaar, OTP or account details in the chat.
+  </footer>
+
+  <div class="toast" id="toast">Copied! Paste it in the chat and press Enter.</div>
+
+  <!-- Dialogflow Messenger: replace YOUR-AGENT-ID below with the agent-id from your Dialogflow Integrations page -->
   <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-<df-messenger
-  intent="WELCOME"
-  chat-title="LoanAssistant"
-  agent-id="21cb4ff4-42f0-4870-96de-570c512f75d2"
-  language-code="en"
-></df-messenger>
+  <df-messenger
+    intent="WELCOME"
+    chat-title="Loan Assistant"
+    agent-id="21cb4ff4-42f0-4870-96de-570c512f75d2"
+    language-code="en"
+  ></df-messenger>
 
+  <script>
+    function openChat() {
+      try {
+        const m = document.querySelector('df-messenger');
+        const icon = m && m.shadowRoot && m.shadowRoot.querySelector('#widgetIcon');
+        const chat = m && m.shadowRoot && m.shadowRoot.querySelector('df-messenger-chat');
+        const isOpen = chat && chat.classList.contains('expanded');
+        if (icon && !isOpen) icon.click();
+      } catch (e) { /* if the widget changes, the user can still click the chat icon */ }
+    }
+    function toast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    document.querySelectorAll('.ask button').forEach((b) => {
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.textContent.trim()); } catch (e) {}
+        openChat();
+        toast();
+      });
+    });
+  </script>
 </body>
 </html>
