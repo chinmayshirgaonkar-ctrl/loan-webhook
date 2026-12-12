@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_checked": "29-Nov-2026",
+    "last_checked": "29-Nov-2026 (home loan and RBI rates: 12-Dec-2026)",
     "banks": {
       "sbi": "SBI",
       "hdfc": "HDFC Bank",
@@ -28,7 +28,7 @@
           "loan_amount": "Based on repaying capacity; LTV: 90% up to Rs 30 lakh, 80% for Rs 30-75 lakh, 75% above Rs 75 lakh",
           "max_tenure": "30 years",
           "rate_as_on": "15-Oct-2026",
-          "notes": "Actual rate depends on CIBIL score. Max rate not shown on page."
+          "notes": "RBI raised the repo rate to 6.00% on 4-Dec-2026. SBI's page still shows rates w.e.f. 15-Oct-2026, so a revision may follow. Actual rate depends on CIBIL score."
         },
         "source": [
           "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current",
@@ -94,14 +94,14 @@
         "bank_name": "HDFC Bank",
         "rates": {
           "scheme": "Special Housing Loan Rates (salaried & self-employed)",
-          "interest_rate": "8.10% - 13.55%",
-          "min_rate": 8.1,
-          "max_rate": 13.55,
-          "rate_type": "Floating (Adjustable Rate); Repo 5.50% + 2.60% to 8.05%",
+          "interest_rate": "8.60% - 14.05%",
+          "min_rate": 8.6,
+          "max_rate": 14.05,
+          "rate_type": "Floating (Adjustable Rate); Repo 6.00% + 2.60% to 8.05%",
           "loan_amount": "Up to Rs 10 crore; you pay 10-25% of property cost as own contribution",
           "max_tenure": "30 years or retirement age, whichever is lower",
-          "rate_as_on": "Nov-2026 (page says 'as on today')",
-          "notes": "Women co-owner/co-applicant gets a lower rate (size not stated)."
+          "rate_as_on": "Dec-2026 (repo 6.00%)",
+          "notes": "Range updated after RBI's 4-Dec-2026 repo hike. Women co-owner/co-applicant gets a lower rate (size not stated)."
         },
         "source": [
           "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates",
@@ -163,14 +163,14 @@
         "bank_name": "ICICI Bank",
         "rates": {
           "scheme": "Standard Home Loan (by loan slab)",
-          "interest_rate": "Salaried: up to Rs 35L 8.75-9.65%; Rs 35-75L 8.75-9.80%; above Rs 75L 8.75-9.90%. Self-employed: 8.75-9.80% / 8.75-9.95% / 8.75-10.05%",
-          "min_rate": 8.75,
-          "max_rate": 10.05,
-          "rate_type": "Floating, linked to repo rate (5.50% from 08-Oct-2026)",
+          "interest_rate": "Salaried: up to Rs 35L 9.25-10.15%; Rs 35-75L 9.25-10.30%; above Rs 75L 9.25-10.40%. Self-employed: 9.25-10.30% / 9.25-10.45% / 9.25-10.55%",
+          "min_rate": 9.25,
+          "max_rate": 10.55,
+          "rate_type": "Floating, linked to repo rate (6.00% from 05-Dec-2026)",
           "loan_amount": "No upper cap; up to Rs 5 crore when applying online",
           "max_tenure": "30 years",
-          "rate_as_on": "Valid till 30-Nov-2026",
-          "notes": "Special rate 8.75% for credit score 800+. Pre-approved digital offers may be lower."
+          "rate_as_on": "Valid till 31-Dec-2026",
+          "notes": "Digital pre-approved loans from 8.50% (subject to bureau score). Rates rose after RBI's 4-Dec-2026 repo hike."
         },
         "source": [
           "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
@@ -801,6 +801,144 @@
           }
         }
       }
+    }
+  },
+  "rbi": {
+    "repo": {
+      "item": "Policy Repo Rate",
+      "value": 6,
+      "unit": "%",
+      "meaning": "Rate at which RBI lends to banks. Repo-linked home loans (and other external-benchmark loans) move with it.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "sdf": {
+      "item": "Standing Deposit Facility (SDF) Rate",
+      "value": 5.75,
+      "unit": "%",
+      "meaning": "Rate RBI pays banks for parking surplus money with it (floor of the rate corridor, repo minus 0.25%).",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "msf": {
+      "item": "Marginal Standing Facility (MSF) Rate",
+      "value": 6.25,
+      "unit": "%",
+      "meaning": "Rate at which banks can borrow overnight from RBI in an emergency (ceiling of the corridor, repo plus 0.25%).",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "bank_rate": {
+      "item": "Bank Rate",
+      "value": 6.25,
+      "unit": "%",
+      "meaning": "RBI's rate for longer-term lending to banks; used as a reference for penal rates. Kept equal to MSF.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "reverse_repo": {
+      "item": "Fixed Reverse Repo Rate",
+      "value": 3.35,
+      "unit": "%",
+      "meaning": "Older tool for absorbing bank funds; the SDF now does this job, so it matters little today.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
+    },
+    "crr": {
+      "item": "Cash Reserve Ratio (CRR)",
+      "value": 3,
+      "unit": "% of deposits",
+      "meaning": "Share of deposits banks must keep with RBI as cash, earning no interest.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
+    },
+    "slr": {
+      "item": "Statutory Liquidity Ratio (SLR)",
+      "value": 18,
+      "unit": "% of deposits",
+      "meaning": "Share of deposits banks must hold in safe assets like government securities, cash or gold.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
+    },
+    "decision": {
+      "item": "Latest decision",
+      "value": "Repo raised by 0.50% (from 5.50% to 6.00%)",
+      "unit": "",
+      "meaning": "Announced 4-Dec-2026 after the MPC meeting of 2-4 Dec 2026, effective immediately. Second hike in a row after the October 2026 increase.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "stance": {
+      "item": "Policy stance",
+      "value": "Calibrated tightening",
+      "unit": "",
+      "meaning": "RBI is in a rate-raising cycle to control inflation; future moves depend on data.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "vote": {
+      "item": "MPC vote",
+      "value": "5 of 6 members voted for a 0.50% hike; 1 voted for 0.25%",
+      "unit": "",
+      "meaning": "",
+      "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116",
+      "checked": "12-Dec-2026"
+    },
+    "cpi_latest": {
+      "item": "Latest CPI inflation",
+      "value": 6.1,
+      "unit": "% (Oct 2026, year-on-year)",
+      "meaning": "Up from 5.5% in September 2026.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "cpi_fy27": {
+      "item": "CPI inflation projection FY2026-27",
+      "value": 5.3,
+      "unit": "%",
+      "meaning": "Q3: 6.3%, Q4: 6.1%; Q1 FY2027-28: 5.8%.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "gdp_fy27": {
+      "item": "Real GDP growth projection FY2026-27",
+      "value": 7.5,
+      "unit": "%",
+      "meaning": "Q1 FY2027-28: 7.2%.",
+      "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+      "checked": "12-Dec-2026"
+    },
+    "mclr_overnight": {
+      "item": "Banks' overnight MCLR (range)",
+      "value": "7.85% - 8.20%",
+      "unit": "",
+      "meaning": "As published on RBI's current rates page.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
+    },
+    "base_rate": {
+      "item": "Banks' Base Rate (range)",
+      "value": "8.40% - 10.00%",
+      "unit": "",
+      "meaning": "As published on RBI's current rates page.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
+    },
+    "savings_rate": {
+      "item": "Savings deposit rate",
+      "value": "2.50%",
+      "unit": "",
+      "meaning": "As published on RBI's current rates page.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
+    },
+    "fd_rate": {
+      "item": "Term deposit rate (over 1 year)",
+      "value": "6.00% - 6.80%",
+      "unit": "",
+      "meaning": "As published on RBI's current rates page.",
+      "source": "https://m.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23865",
+      "checked": "12-Dec-2026"
     }
   }
 }

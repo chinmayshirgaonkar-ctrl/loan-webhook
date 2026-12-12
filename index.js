@@ -1,4 +1,4 @@
-// LoanMitra - Dialogflow ES fulfillment webhook (v3)
+// LoanMitra - Dialogflow ES fulfillment webhook (v4: + RBI rates)
 // Answers from loan_data.json with cards + quick-reply buttons for Dialogflow Messenger.
 // Works on Vercel (api/webhook.js) or Google Cloud Functions (entry point: dialogflowWebhook).
 
@@ -192,7 +192,7 @@ function getParams(body) {
   const intent = (qr.intent && qr.intent.displayName) || '';
   const ltSaid = normLoanType(p.loan_type) || normLoanType(text);
   const bankSaid = normBank(p.bank) || normBank(text);
-  const noBankMemory = ['Eligibility', 'CompareRates', 'CreditScore', 'EMICalculator'].includes(intent);
+  const noBankMemory = ['Eligibility', 'CompareRates', 'CreditScore', 'EMICalculator', 'RBIRates'].includes(intent);
   return {
     intent, text, ltSaid, bankSaid,
     memLoanType: normLoanType(mem.loan_type), memBank: normBank(mem.bank), lastIntent: isBlank(mem.last_intent) ? null : String(first(mem.last_intent)),
@@ -208,7 +208,8 @@ function getParams(body) {
 }
 
 // ======================= reply builders =======================
-const MENU = ['Interest rates', 'Check my eligibility', 'Calculate EMI', 'Documents needed', 'Processing fees', 'Credit score needed', 'Everything about a loan'];
+const MENU = ['Interest rates', 'Check my eligibility', 'Calculate EMI', 'Documents needed', 'Processing fees', 'Credit score needed', 'Everything about a loan', 'RBI repo rate'];
+const RBI = DATA.rbi || {};
 
 function nextChips(lt, bank) {
   if (!lt) return MENU.slice(0, 5);
@@ -248,7 +249,7 @@ const handlers = {
 
   Help: () => reply({
     heading: 'Here is what I can help with',
-    lines: ['• Interest rates, and comparing banks', '• Eligibility check (age, income, EMIs, credit score)', '• Documents checklist', '• Processing fee, prepayment, foreclosure and late-payment charges', '• Tenure, moratorium and repayment', '• EMI calculator - e.g. "EMI for 16,543 for 2 years at 11%"', '• Full details, e.g. "Everything about SBI home loan"', '• Loan basics: credit score, FOIR, collateral, tax benefits and more'],
+    lines: ['• Interest rates, and comparing banks', '• Eligibility check (age, income, EMIs, credit score)', '• Documents checklist', '• Processing fee, prepayment, foreclosure and late-payment charges', '• Tenure, moratorium and repayment', '• EMI calculator - e.g. "EMI for 16,543 for 2 years at 11%"', '• Full details, e.g. "Everything about SBI home loan"', '• Loan basics: credit score, FOIR, collateral, tax benefits and more', '• RBI rates: repo, SDF, MSF, Bank Rate, CRR, SLR and what they mean for your EMI'],
     chips: MENU,
   }),
 
@@ -272,6 +273,7 @@ const handlers = {
   InterestRate: ({ loanType, bank }) => {
     if (!loanType) return reply({ heading: 'Which loan?', lines: ['Choose a loan to see interest rates:'], chips: typeChips('{LT} loan interest rate') });
     const lines = (bank ? [bank] : Object.keys(BANKS)).map((b) => { const r = loan(loanType, b).rates; return `${BANKS[b]}: ${r.interest_rate} (${r.rate_type}) [${r.rate_as_on}]`; });
+    if (loanType === 'home' && RBI.repo) lines.push(`Note: RBI raised the repo rate to ${RBI.repo.value.toFixed(2)}% on 4 Dec 2026, so repo-linked home loan rates are rising.`);
     lines.push('Your actual rate depends on your credit score, income and profile.');
     return reply({ heading: `${title(loanType)} loan interest rates`, lines, chips: [...nextChips(loanType, bank), bank ? sourceChip(loanType, bank) : null] });
   },
@@ -417,6 +419,64 @@ const handlers = {
     return reply({ heading: `${title(loanType)} loan eligibility`, lines, chips: [`Calculate ${loanType} loan EMI`, `Documents for ${loanType} loan`, `Credit score needed for ${loanType} loan`, `Compare ${loanType} loan rates`, 'Menu'] });
   },
 
+
+  RBIRates: (p) => {
+    const t = p.text.toLowerCase();
+    const v = (k) => { const r = RBI[k]; if (!r) return 'n/a'; return typeof r.value === 'number' ? `${r.value.toFixed(2)}${String(r.unit).startsWith('%') ? r.unit : ' ' + r.unit}` : String(r.value); };
+    const line = (k) => (RBI[k] ? `${RBI[k].item}: ${v(k)}` : null);
+    const decided = 'Last changed on 4 Dec 2026.';
+    const allRates = { heading: '🏦 RBI policy rates (current)', lines: ['repo', 'sdf', 'msf', 'bank_rate', 'reverse_repo', 'crr', 'slr'].map(line).filter(Boolean).concat([decided]) };
+    const decision = { heading: '📢 Latest RBI decision', lines: [line('decision'), RBI.decision && RBI.decision.meaning, line('stance'), line('vote')].filter(Boolean) };
+    const outlook = { heading: '📈 RBI outlook', lines: [line('cpi_latest'), line('cpi_fy27'), RBI.cpi_fy27 && RBI.cpi_fy27.meaning, line('gdp_fy27')].filter(Boolean) };
+    const chips = ['How does the repo rate affect my EMI', 'Home loan interest rate', 'Compare home loan rates', 'What is CRR', 'Menu'];
+    const src = RBI.repo ? { text: '🔗 RBI official page', link: RBI.repo.source } : null;
+
+    // Effect on loans / EMI
+    if (/affect|impact|effect|emi|hike|increase|cut|my loan|borrower|change.*(loan|emi)|why.*(rate|emi)/.test(t) && !/^\s*what is (crr|slr|msf|sdf)/.test(t)) {
+      const P = 3000000, n = 240, base = 8.5;
+      const e0 = emi(P, base, n), e1 = emi(P, base + 0.5, n);
+      return reply({
+        cards: [
+          { heading: 'How the repo rate affects your loan', lines: [
+            `RBI raised the repo rate by 0.50% to ${v('repo')} on 4 Dec 2026.`,
+            'Floating-rate loans linked to the repo rate (most home loans, and some education loans) go up by about the same amount at their next reset. Banks must reset external-benchmark loans at least once every 3 months.',
+            'Fixed-rate loans (most personal and car loans) do not change for existing borrowers, but new loans may become costlier.',
+            'When your rate rises, the bank usually increases your tenure first. You can ask to raise the EMI instead, or prepay part of the loan - floating-rate home loans have no prepayment penalty.',
+          ] },
+          { heading: 'Example', lines: [
+            `Rs 30 lakh home loan for 20 years at ${base}%: EMI ${rupees(e0)}.`,
+            `At ${base + 0.5}% (after a 0.50% hike): EMI ${rupees(e1)} - about ${rupees(e1 - e0)} more per month, or ${rupees((e1 - e0) * n)} over 20 years.`,
+          ] },
+          { heading: 'Bank updates after the hike', lines: [
+            `HDFC Bank home loan: ${loan('home', 'hdfc').rates.interest_rate} (${loan('home', 'hdfc').rates.rate_type})`,
+            `ICICI Bank home loan: ${loan('home', 'icici').rates.min_rate}% onwards (${loan('home', 'icici').rates.rate_type})`,
+            `SBI home loan: ${loan('home', 'sbi').rates.interest_rate} [${loan('home', 'sbi').rates.rate_as_on}] - a revision may follow.`,
+          ] },
+        ],
+        chips: ['Calculate home loan EMI', 'Compare home loan rates', 'RBI repo rate', 'Home loan prepayment charges', src, 'Menu'],
+      });
+    }
+
+    // One specific rate or term
+    const terms = [
+      ['reverse_repo', /reverse repo/], ['sdf', /\bsdf\b|standing deposit/], ['msf', /\bmsf\b|marginal standing/], ['bank_rate', /bank rate/],
+      ['crr', /\bcrr\b|cash reserve/], ['slr', /\bslr\b|statutory liquidity/], ['mclr_overnight', /\bmclr\b/], ['base_rate', /base rate/],
+      ['fd_rate', /\bfd\b|fixed deposit|term deposit/], ['savings_rate', /saving/], ['repo', /\brepo\b|policy rate|benchmark rate/],
+    ];
+    if (/inflation|\bcpi\b|price rise/.test(t)) return reply({ cards: [outlook, allRates], chips: [...chips.slice(0, 3), src, 'Menu'] });
+    if (/\bgdp\b|growth/.test(t)) return reply({ cards: [outlook], chips: ['RBI repo rate', ...chips.slice(0, 2), 'Menu'] });
+    if (/\bmpc\b|monetary policy|decision|stance|meeting|vote|announce|latest policy/.test(t)) return reply({ cards: [decision, allRates], chips: [...chips, src] });
+    for (const [k, re] of terms) {
+      if (re.test(t) && RBI[k]) {
+        return reply({
+          cards: [{ heading: `${RBI[k].item}: ${v(k)}`, lines: [RBI[k].meaning, `Source checked on ${RBI[k].checked}.`].filter(Boolean) }, allRates],
+          chips: k === 'repo' ? chips : ['RBI repo rate', ...chips.slice(0, 3), 'Menu'],
+        });
+      }
+    }
+    return reply({ cards: [allRates, decision, outlook], chips: [...chips, src] });
+  },
+
   // "what about HDFC?", "and for car loan?" - repeats the last question with the new bank / loan type
   FollowUpSwitch: (p) => {
     const target = p.lastIntent && SWITCHABLE.includes(p.lastIntent) ? p.lastIntent : 'LoanSummary';
@@ -435,6 +495,7 @@ function routeMidEmi(p) {
   const t = p.text.toLowerCase();
   const go = (name) => ({ ...handlers[name]({ ...p, loanType: p.ltSaid || p.memLoanType, bank: p.bankSaid }), emi: null });
   if (/^\s*(hi|hii|hello|hey|good (morning|evening|afternoon)|namaste)\b/.test(t)) return { ...handlers['Default Welcome Intent'](p), emi: null };
+  if (/\brepo\b|\brbi\b|\bcrr\b|\bslr\b|\bmsf\b|\bsdf\b|bank rate|inflation/.test(t)) return { ...handlers.RBIRates(p), emi: null };
   if (/document|papers|\bkyc\b/.test(t)) return go('Documents');
   if (/processing|file charge/.test(t)) return go('ProcessingFee');
   if (/prepay|foreclos|close .*early|part[\s-]?pay/.test(t)) return go('Prepayment');
